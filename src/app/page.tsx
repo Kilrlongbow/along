@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Globe2, Lock, MapPin, ShieldCheck, Sparkles, Target, Users } from "lucide-react";
+import { ArrowRight, Globe2, Handshake, Lock, MapPin, ShieldCheck, Sparkles, Target, Users, X } from "lucide-react";
 import { CATEGORIES } from "@/data/catalog";
 import { Logo } from "@/components/shell";
 
@@ -17,9 +17,9 @@ const FORMATS = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Tell us what you're into", body: "Pick activities and why you're here: motivation, company, routine, or trying something new." },
-  { n: "2", title: "Find someone to do it with", body: "Join a session, start one, or get matched with people who share your activity and schedule." },
-  { n: "3", title: "Show up together", body: "Set an intention, start the timer, cheer each other on. Then look back on how consistent you've been." },
+  { n: "1", title: "Say what you want to do", body: "Pick your activities, when you're free, and what you're looking for right now: a gym partner, a study buddy, a Saturday run." },
+  { n: "2", title: "Swipe to connect", body: "Swipe through people and activities. Swipe right on someone for a specific activity. When they do too, it's a match." },
+  { n: "3", title: "Plan it and do it", body: "Every match comes with a suggested first activity. Send a plan, meet in a public place or online, and keep it going." },
 ];
 
 export default function Landing() {
@@ -41,23 +41,23 @@ export default function Landing() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-accent">
-            <Sparkles className="size-4" aria-hidden /> You don&apos;t have to do it alone
+            <Sparkles className="size-4" aria-hidden /> Not dating. Doing things together.
           </p>
           <h1 className="font-display text-[44px] font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-            Life is better when we do it <em className="text-brand">together.</em>
+            Find your people. <em className="text-brand">Do more together.</em>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Find someone to move with, work with, learn with, or simply get things done with. Along connects you with people through the things you want to do.
+            Swipe to find people who share your interests, discover activities nearby or online, and turn a match into a plan. Run, study, train, explore: whatever it is, with someone.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/onboarding" className="inline-flex h-13 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:brightness-110">
-              Find someone to do it with <ArrowRight className="size-4" aria-hidden />
+              Start swiping <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link href="/app" className="inline-flex h-13 items-center rounded-full border border-line bg-surface px-6 font-semibold hover:bg-surface-2">
               Browse activities
             </Link>
           </div>
-          <p className="mt-5 text-sm text-muted">One app. Endless activities. Better together.</p>
+          <p className="mt-5 text-sm text-muted">Free to use. 18+. Safety and messaging are never behind a paywall.</p>
         </div>
 
         {/* Phone preview */}
@@ -68,24 +68,33 @@ export default function Landing() {
               <Logo className="text-lg" />
               <span className="size-8 rounded-full bg-[#1F6F5C]" />
             </div>
-            <div className="rounded-3xl bg-accent p-4 text-white">
-              <p className="text-xs font-semibold opacity-80">HAPPENING NOW</p>
-              <p className="mt-1 text-lg font-bold">Silent study hall</p>
-              <p className="text-sm opacity-90">4 people focusing · 32 min left</p>
-            </div>
-            {[
-              { e: "🏃", t: "Beginner 5K, no one left behind", m: "Tomorrow · 07:30 · Eindhoven", c: "bg-move-soft" },
-              { e: "🧹", t: "Sunday reset: 30-minute tidy", m: "Today · 17:00 · Virtual", c: "bg-life-soft" },
-              { e: "🎨", t: "Draw-along, any skill", m: "Thu · 19:00 · Virtual", c: "bg-explore-soft" },
-            ].map((x) => (
-              <div key={x.t} className="mt-3 flex items-center gap-3 rounded-2xl border border-line p-3">
-                <span className={`flex size-10 items-center justify-center rounded-xl text-xl ${x.c}`}>{x.e}</span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold">{x.t}</p>
-                  <p className="text-xs text-muted">{x.m}</p>
+            <div className="relative h-[380px]">
+              <div className="absolute inset-x-3 top-3 h-full rounded-3xl border border-line bg-surface-2" />
+              <div className="absolute inset-0 rotate-[-3deg] overflow-hidden rounded-3xl border border-line bg-surface shadow-xl">
+                <div className="flex h-36 items-end gap-3 bg-move-soft p-4">
+                  <span className="flex size-14 items-center justify-center rounded-full bg-[#F97366] text-xl font-bold text-white ring-2 ring-white">S</span>
+                  <div>
+                    <p className="font-display text-xl font-semibold">Sam, 29</p>
+                    <p className="text-xs text-muted">Strijp, Eindhoven</p>
+                  </div>
+                  <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs font-bold text-brand">86% fit</span>
                 </div>
+                <div className="space-y-2 p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Currently looking for</p>
+                  <p className="rounded-2xl border border-accent bg-accent-soft px-3 py-2 text-sm font-semibold">🏃 Run 5 km on Saturday mornings</p>
+                  <p className="rounded-2xl border border-line px-3 py-2 text-sm font-semibold">🍳 Swap healthy recipes</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold">Both into running</span>
+                    <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold">Free mornings too</span>
+                  </div>
+                </div>
+                <span className="absolute left-4 top-4 -rotate-12 rounded-xl border-4 border-accent bg-white/80 px-2 text-lg font-black uppercase text-accent">Let&apos;s go</span>
               </div>
-            ))}
+            </div>
+            <div className="mt-6 flex justify-center gap-4">
+              <span className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-muted shadow"><X className="size-5" /></span>
+              <span className="flex size-12 items-center justify-center rounded-full bg-accent text-white shadow"><Handshake className="size-5" /></span>
+            </div>
           </div>
         </div>
       </section>
@@ -155,7 +164,7 @@ export default function Landing() {
               [MapPin, "In-person activities meet only in public places"],
               [Lock, "Only your city or neighbourhood is shown. Never your address or live location"],
               [Globe2, "Camera is always optional in virtual sessions"],
-              [Users, "Verified profiles, plus block and report on every person and activity"],
+              [Users, "18+ only, verified profiles, plus block and report on every person, chat and activity"],
             ].map(([Icon, text], i) => {
               const I = Icon as typeof MapPin;
               return (
@@ -168,14 +177,14 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="mx-auto max-w-3xl px-4 pb-20 text-center sm:px-6">
-        <h2 className="font-display text-4xl font-semibold tracking-tight">Find someone to do it with. Whatever it is.</h2>
+        <h2 className="font-display text-4xl font-semibold tracking-tight">The swipe is how you meet. The activity is the point.</h2>
         <Link href="/onboarding" className="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-white hover:brightness-105">
           Get started, it&apos;s free <ArrowRight className="size-4" aria-hidden />
         </Link>
       </section>
 
       <footer className="border-t border-line py-8 text-center text-sm text-muted">
-        <Logo className="text-base text-ink" /> · A prototype for everyday body doubling
+        <Logo className="text-base text-ink" /> · Find your people. Do more together.
       </footer>
     </div>
   );

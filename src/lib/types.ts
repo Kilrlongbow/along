@@ -30,9 +30,66 @@ export interface ActivityType {
   statusLines: string[];
 }
 
+export type Gender = "woman" | "man" | "non-binary";
+
+export type GroupPref = "one-to-one" | "small-group" | "open";
+
+/** "Currently looking for": a concrete thing someone wants to do, e.g. "Run 5 km on Saturday mornings". */
+export interface LookingFor {
+  id: string;
+  typeId: string;
+  text: string;
+  level: Level;
+  format: Format;
+  slot?: TimeSlot;
+}
+
+export interface MatchPrefs {
+  /** Empty or undefined means everyone. */
+  genders?: Gender[];
+  ageMin?: number;
+  ageMax?: number;
+  /** Only show in-person partners in my city. */
+  sameCityOnly?: boolean;
+}
+
+export interface Swipe {
+  targetType: "user" | "activity";
+  targetId: string;
+  /** The activity a person was liked for, if a specific one was chosen. */
+  typeId?: string;
+  dir: "left" | "right";
+  at: string;
+  /** Set when this swipe created a match, so undo can remove it. */
+  matchId?: string;
+}
+
+/** A mutual like between me and another person, built around a shared activity. */
+export interface MatchConn {
+  id: string;
+  userId: string;
+  typeId: string;
+  reasons: string[];
+  suggestedPlan: string;
+  createdAt: string;
+  status: "new" | "chatting" | "planned";
+}
+
+export interface Message {
+  id: string;
+  matchId: string;
+  from: string; // user id, or ME
+  kind: "text" | "invite";
+  text?: string;
+  activityId?: string;
+  at: string;
+}
+
 export interface User {
   id: string;
   name: string;
+  age: number;
+  gender?: Gender;
   avatarColor: string;
   city: string;
   neighbourhood?: string;
@@ -44,6 +101,8 @@ export interface User {
   level: Level;
   verified: boolean;
   sessionsCompleted: number;
+  lookingFor: LookingFor[];
+  groupPref: GroupPref[];
 }
 
 export interface Activity {
@@ -114,6 +173,12 @@ export interface Report {
 
 export interface Profile {
   name: string;
+  age: number | null;
+  gender?: Gender;
+  bio: string;
+  lookingFor: LookingFor[];
+  groupPref: GroupPref[];
+  matchPrefs: MatchPrefs;
   city: string;
   neighbourhood: string;
   interests: string[];

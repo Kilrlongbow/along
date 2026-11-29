@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Compass, Plus, Target, TrendingUp, Users } from "lucide-react";
+import { CalendarDays, Compass, Handshake, MessageCircle, UserRound } from "lucide-react";
+import { totalUnread } from "@/lib/repo";
 import { useAlong } from "@/lib/store";
 import { cn } from "./ui";
 
@@ -36,16 +37,18 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
+/** Each tab also owns the older screens that now live under it. */
 const tabs = [
-  { href: "/app", label: "Discover", icon: Compass },
-  { href: "/app/goals", label: "Goals", icon: Target },
-  { href: "/app/create", label: "Create", icon: Plus, primary: true },
-  { href: "/app/people", label: "People", icon: Users },
-  { href: "/app/progress", label: "Progress", icon: TrendingUp },
+  { href: "/app", label: "Discover", icon: Compass, owns: [] as string[] },
+  { href: "/app/matches", label: "Matches", icon: Handshake, owns: ["/app/people"] },
+  { href: "/app/activities", label: "Activities", icon: CalendarDays, owns: ["/app/activity", "/app/create", "/app/goals", "/app/progress"] },
+  { href: "/app/messages", label: "Messages", icon: MessageCircle, owns: [] },
+  { href: "/app/profile", label: "Profile", icon: UserRound, owns: ["/app/safety"] },
 ];
 
 export function BottomNav() {
   const path = usePathname();
+  const unread = useAlong(totalUnread);
   return (
     <nav
       aria-label="Main"
@@ -53,8 +56,10 @@ export function BottomNav() {
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {tabs.map((t) => {
-          const active = t.href === "/app" ? path === "/app" : path.startsWith(t.href);
+          const active =
+            t.href === "/app" ? path === "/app" : [t.href, ...t.owns].some((p) => path.startsWith(p));
           const Icon = t.icon;
+          const badge = t.href === "/app/messages" && unread > 0 ? unread : 0;
           return (
             <li key={t.href}>
               <Link
@@ -65,15 +70,16 @@ export function BottomNav() {
                   active ? "text-brand" : "text-muted hover:text-ink",
                 )}
               >
-                {t.primary ? (
-                  <span className="flex size-10 items-center justify-center rounded-full bg-accent text-white shadow-md">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                ) : (
+                <span className="relative">
                   <Icon className="size-5" aria-hidden />
-                )}
-                {!t.primary && t.label}
-                {t.primary && <span className="sr-only">{t.label}</span>}
+                  {badge > 0 && (
+                    <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+                      {badge > 9 ? "9+" : badge}
+                    </span>
+                  )}
+                </span>
+                {t.label}
+                {badge > 0 && <span className="sr-only">, {badge} unread</span>}
               </Link>
             </li>
           );

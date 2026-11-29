@@ -40,18 +40,17 @@ export function TypeIcon({ typeId, size = 44 }: { typeId: string; size?: number 
   );
 }
 
-export function ActivityCard({ activity, reasons, compact }: { activity: Activity; reasons?: string[]; compact?: boolean }) {
+/** `link={false}` renders a plain card, for use inside another button (e.g. picking a plan). */
+export function ActivityCard({ activity, reasons, compact, link = true }: { activity: Activity; reasons?: string[]; compact?: boolean; link?: boolean }) {
   const state = useAlong();
   const t = typeById(activity.typeId);
   const people = visibleParticipants(state, activity);
   const live = isLiveNow(activity);
   const full = activity.participantIds.length >= activity.maxParticipants;
 
-  return (
-    <Link
-      href={`/app/activity/${activity.id}`}
-      className="group block rounded-3xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.25)]"
-    >
+  const cls = "group block rounded-3xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.25)]";
+  const body = (
+    <>
       <div className="flex gap-3">
         <TypeIcon typeId={activity.typeId} />
         <div className="min-w-0 flex-1">
@@ -88,6 +87,7 @@ export function ActivityCard({ activity, reasons, compact }: { activity: Activit
           ✨ {reasons.join(" · ")}
         </p>
       )}
-    </Link>
+    </>
   );
+  return link ? <Link href={`/app/activity/${activity.id}`} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }

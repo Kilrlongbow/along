@@ -9,6 +9,7 @@ export const SAFETY_RULES = [
   { title: "Your location stays approximate", body: "Others only see your city or neighbourhood. Along never shares your address or live location." },
   { title: "Camera is always optional", body: "Virtual sessions work with audio or just a shared timer. You decide what you share." },
   { title: "Tell someone where you're going", body: "For a first meetup, let a friend know where and when. Leave whenever you feel uncomfortable." },
+  { title: "Keep it about the activity", body: "Along is for doing things together, not dating. Unwanted flirting or romantic pressure can be reported, and leads to removal." },
   { title: "Block and report anytime", body: "One tap hides someone from you completely. Reports are reviewed by people, not just bots." },
 ];
 

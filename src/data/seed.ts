@@ -1,16 +1,90 @@
-import type { Activity, GoalCheckIn, Group, SessionLog, User } from "@/lib/types";
+import type { Activity, GoalCheckIn, Group, LookingFor, MatchConn, Message, SessionLog, User } from "@/lib/types";
 
 export const ME = "me";
 
 const COLORS = ["#F97366", "#F6A84B", "#5BB98C", "#4F9DDE", "#9B7BE0", "#E278B4", "#3FB6B2", "#C9A227"];
 
+type Extra = Pick<User, "age" | "gender" | "groupPref"> & { lookingFor: Omit<LookingFor, "id">[] };
+
+/** Swipe-profile details: age, optional gender, group preference and "currently looking for". */
+const EXTRA: Record<string, Extra> = {
+  u1: { age: 29, gender: "woman", groupPref: ["one-to-one", "small-group"], lookingFor: [
+    { typeId: "running", text: "Run 5 km on Saturday mornings", level: "beginner", format: "in-person", slot: "morning" },
+    { typeId: "cooking", text: "Swap healthy recipes", level: "all", format: "async" }] },
+  u2: { age: 24, gender: "woman", groupPref: ["one-to-one", "small-group"], lookingFor: [
+    { typeId: "study", text: "Need a study partner this week", level: "all", format: "virtual", slot: "morning" },
+    { typeId: "reading", text: "Read one book a month together", level: "all", format: "async" }] },
+  u3: { age: 31, gender: "man", groupPref: ["one-to-one"], lookingFor: [
+    { typeId: "gym", text: "Looking for a gym partner, 3x a week", level: "all", format: "in-person", slot: "evening" }] },
+  u4: { age: 33, gender: "woman", groupPref: ["small-group"], lookingFor: [
+    { typeId: "work", text: "Cowork virtually most mornings", level: "all", format: "virtual", slot: "morning" },
+    { typeId: "drawing", text: "Sketch together once a week", level: "all", format: "virtual", slot: "evening" }] },
+  u5: { age: 27, gender: "man", groupPref: ["one-to-one", "small-group"], lookingFor: [
+    { typeId: "language", text: "Practise speaking Dutch", level: "beginner", format: "virtual", slot: "evening" },
+    { typeId: "music", text: "Someone to practise guitar alongside", level: "beginner", format: "virtual", slot: "evening" }] },
+  u6: { age: 36, gender: "woman", groupPref: ["small-group", "open"], lookingFor: [
+    { typeId: "cooking", text: "Meal prep together on Sundays", level: "all", format: "virtual", slot: "afternoon" },
+    { typeId: "cleaning", text: "Sunday reset company", level: "all", format: "virtual", slot: "afternoon" }] },
+  u7: { age: 34, gender: "man", groupPref: ["small-group", "open"], lookingFor: [
+    { typeId: "photography", text: "Explore photo spots at golden hour", level: "all", format: "in-person", slot: "afternoon" },
+    { typeId: "cycling", text: "Weekend rides, chatty pace", level: "all", format: "in-person", slot: "morning" }] },
+  u8: { age: 30, gender: "woman", groupPref: ["small-group", "open"], lookingFor: [
+    { typeId: "yoga", text: "Gentle morning yoga, camera off", level: "all", format: "virtual", slot: "morning" }] },
+  u9: { age: 28, gender: "man", groupPref: ["one-to-one"], lookingFor: [
+    { typeId: "writing", text: "Write 500 words every evening", level: "all", format: "virtual", slot: "evening" },
+    { typeId: "home-workout", text: "Quick home workouts before dinner", level: "all", format: "virtual", slot: "evening" }] },
+  u10: { age: 25, gender: "non-binary", groupPref: ["small-group", "open"], lookingFor: [
+    { typeId: "crafts", text: "Try a new hobby every month", level: "beginner", format: "in-person", slot: "afternoon" },
+    { typeId: "drawing", text: "Draw-along buddy", level: "beginner", format: "virtual", slot: "evening" }] },
+  u11: { age: 41, gender: "man", groupPref: ["one-to-one", "small-group"], lookingFor: [
+    { typeId: "admin", text: "Life admin power hour, weekly", level: "all", format: "virtual", slot: "evening" },
+    { typeId: "walking", text: "Lunchtime walks", level: "all", format: "async" }] },
+  u12: { age: 27, gender: "woman", groupPref: ["small-group"], lookingFor: [
+    { typeId: "team-sports", text: "Looking for someone to play padel with", level: "all", format: "in-person", slot: "evening" },
+    { typeId: "running", text: "Evening 5K buddy", level: "all", format: "in-person", slot: "evening" }] },
+  u13: { age: 21, gender: "man", groupPref: ["one-to-one"], lookingFor: [
+    { typeId: "study", text: "Study buddy for exam season", level: "beginner", format: "virtual", slot: "afternoon" },
+    { typeId: "gym", text: "Want to start going to the gym", level: "beginner", format: "in-person", slot: "afternoon" }] },
+  u14: { age: 38, gender: "woman", groupPref: ["small-group", "open"], lookingFor: [
+    { typeId: "reading", text: "Book club with tea", level: "all", format: "in-person", slot: "evening" }] },
+  u15: { age: 32, gender: "man", groupPref: ["one-to-one", "small-group"], lookingFor: [
+    { typeId: "walking", text: "Sunday long walks", level: "all", format: "in-person", slot: "morning" },
+    { typeId: "home-workout", text: "15-minute morning circuit", level: "all", format: "virtual", slot: "morning" }] },
+};
+
 function u(
   id: string,
   name: string,
   i: number,
-  rest: Omit<User, "id" | "name" | "avatarColor">,
+  rest: Omit<User, "id" | "name" | "avatarColor" | keyof Extra>,
 ): User {
-  return { id, name, avatarColor: COLORS[i % COLORS.length], ...rest };
+  const x = EXTRA[id];
+  return {
+    id,
+    name,
+    avatarColor: COLORS[i % COLORS.length],
+    ...rest,
+    ...x,
+    lookingFor: x.lookingFor.map((l, n) => ({ ...l, id: `${id}-l${n}` })),
+  };
+}
+
+/** Demo users who have already liked me, so right swipes on them match. A real backend replaces this. */
+export const LIKES_ME = ["u1", "u2", "u4", "u7", "u9", "u12", "u13", "u15"];
+
+export function makeSeedMatches(now: Date): { matches: MatchConn[]; messages: Message[] } {
+  const d = (h: number) => new Date(now.getTime() - h * 36e5).toISOString();
+  return {
+    matches: [
+      { id: "m1", userId: "u15", typeId: "walking", reasons: ["Both into walking", "Free mornings too"], suggestedPlan: "Sunday 10:00 · 8 km walk", createdAt: d(30), status: "chatting" },
+      { id: "m2", userId: "u2", typeId: "study", reasons: ["Both into studying", "Also here for accountability"], suggestedPlan: "Tomorrow 14:00 · 50-minute study block", createdAt: d(3), status: "new" },
+    ],
+    messages: [
+      { id: "msg1", matchId: "m1", from: "u15", kind: "text", text: "Hey! Saw you like walking too. I do a long one most Sundays.", at: d(29) },
+      { id: "msg2", matchId: "m1", from: ME, kind: "text", text: "Sounds great, I'd love to join one.", at: d(28) },
+      { id: "msg3", matchId: "m1", from: "u15", kind: "invite", activityId: "a3", at: d(27) },
+    ],
+  };
 }
 
 export const SEED_USERS: User[] = [

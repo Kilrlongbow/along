@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ArrowLeft, Camera, Headphones, Timer } from "lucide-react";
 import {
@@ -27,10 +27,16 @@ export default function CreateActivity() {
   const router = useRouter();
   const profile = useAlong((s) => s.profile);
   const createActivity = useAlong((s) => s.createActivity);
+  const sendInvite = useAlong((s) => s.sendInvite);
+  // From a chat: /app/create?type=running&invite=<matchId> prefills the activity and sends it as an invite.
+  const params = useSearchParams();
+  const presetType = ACTIVITY_TYPES.some((t) => t.id === params.get("type")) ? params.get("type")! : null;
+  const inviteMatch = params.get("invite");
 
   const [step, setStep] = useState(0);
-  const [cat, setCat] = useState<CategoryId>(() => (profile.interests[0] ? typeById(profile.interests[0]).category : "move"));
-  const [typeId, setTypeId] = useState<string>(profile.interests[0] ?? "running");
+  const firstType = presetType ?? profile.interests[0];
+  const [cat, setCat] = useState<CategoryId>(() => (firstType ? typeById(firstType).category : "move"));
+  const [typeId, setTypeId] = useState<string>(firstType ?? "running");
   const [format, setFormat] = useState<Format>(profile.formats[0] ?? "virtual");
   const [goal, setGoal] = useState("");
   const [title, setTitle] = useState("");
@@ -80,6 +86,11 @@ export default function CreateActivity() {
       maxParticipants: size,
       target: format === "async" ? target : undefined,
     });
+    if (inviteMatch) {
+      sendInvite(inviteMatch, id);
+      router.push(`/app/messages/${inviteMatch}`);
+      return;
+    }
     router.push(`/app/activity/${id}`);
   }
 

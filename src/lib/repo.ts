@@ -3,8 +3,9 @@
  * state, so a real backend can replace the store later behind the same shapes.
  */
 import { ME } from "@/data/seed";
+import { compatibility, passesPrefs, rank, scoreActivity, type Compatibility, type Match } from "./matching";
 import type { AlongState } from "./store";
-import type { Activity, User } from "./types";
+import type { Activity, MatchConn, Message, User } from "./types";
 
 export { ME };
 
@@ -13,10 +14,12 @@ export function meAsUser(s: AlongState): User {
   return {
     id: ME,
     name: p.name || "You",
+    age: p.age ?? 0,
+    gender: p.gender,
     avatarColor: "#1F6F5C",
     city: p.city,
     neighbourhood: p.neighbourhood,
-    bio: "",
+    bio: p.bio,
     interests: p.interests,
     reasons: p.reasons,
     formats: p.formats,
@@ -24,6 +27,8 @@ export function meAsUser(s: AlongState): User {
     level: p.level,
     verified: false,
     sessionsCompleted: s.sessions.length,
+    lookingFor: p.lookingFor,
+    groupPref: p.groupPref,
   };
 }
 
@@ -111,4 +116,64 @@ export function formatWhen(a: Activity, now = new Date()): string {
         ? "Tomorrow"
         : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
   return `${day} · ${time}`;
+}
+
+// ---------------------------------------------------------------------------
+// Swipe decks, matches and chat
+// ---------------------------------------------------------------------------
+
+function swipedIds(s: AlongState, type: "user" | "activity") {
+  return new Set(s.swipes.filter((w) => w.targetType === type).map((w) => w.targetId));
+}
+
+export interface PersonCandidate {
+  user: User;
+  fit: Compatibility;
+}
+
+/** People I haven't swiped on or matched with, filtered by my preferences, best fit first. */
+export function peopleDeck(s: AlongState, filter?: (u: User) => boolean): PersonCandidate[] {
+  const seen = swipedIds(s, "user");
+  const matched = new Set(s.matches.map((m) => m.userId));
+  return visibleUsers(s)
+    .filter((u) => !seen.has(u.id) && !matched.has(u.id))
+    .filter((u) => passesPrefs(s.profile.matchPrefs, s.profile, u))
+    .filter((u) => !filter || filter(u))
+    .map((u) => ({ user: u, fit: compatibility(s.profile, u) }))
+    .sort((a, b) => b.fit.score - a.fit.score);
+}
+
+/** Activities I haven't swiped on or joined, that still have room, best fit first. */
+export function activityDeck(s: AlongState, filter?: (a: Activity) => boolean): Match<Activity>[] {
+  const seen = swipedIds(s, "activity");
+  return rank(
+    visibleActivities(s)
+      .filter((a) => !seen.has(a.id) && !isJoined(a) && a.participantIds.length < a.maxParticipants)
+      .filter((a) => !filter || filter(a))
+      .map((a) => scoreActivity(s.profile, a)),
+  ).filter((m) => m.score > 0);
+}
+
+export function visibleMatches(s: AlongState): (MatchConn & { user: User })[] {
+  return s.matches
+    .filter((m) => !s.blockedIds.includes(m.userId))
+    .map((m) => ({ ...m, user: s.users.find((u) => u.id === m.userId) }))
+    .filter((m): m is MatchConn & { user: User } => Boolean(m.user));
+}
+
+export function messagesFor(s: AlongState, matchId: string): Message[] {
+  return s.messages.filter((m) => m.matchId === matchId).sort((a, b) => a.at.localeCompare(b.at));
+}
+
+export function lastMessage(s: AlongState, matchId: string): Message | undefined {
+  return messagesFor(s, matchId).at(-1);
+}
+
+export function unreadCount(s: AlongState, matchId: string): number {
+  const read = s.lastReadAt[matchId] ?? "";
+  return s.messages.filter((m) => m.matchId === matchId && m.from !== ME && m.at > read).length;
+}
+
+export function totalUnread(s: AlongState): number {
+  return visibleMatches(s).reduce((n, m) => n + unreadCount(s, m.id) + (m.status === "new" && !s.lastReadAt[m.id] ? 1 : 0), 0);
 }
