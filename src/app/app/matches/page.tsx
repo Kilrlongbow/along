@@ -51,13 +51,13 @@ export default function MatchesPage() {
                     <button
                       aria-label={`Pass on ${u.name}`}
                       onClick={() => swipe("user", u.id, "left")}
-                      className="flex size-9 items-center justify-center rounded-full border border-line text-muted hover:bg-surface-2"
+                      className="flex size-11 items-center justify-center rounded-full border border-line text-muted hover:bg-surface-2 active:scale-90"
                     >
                       <X className="size-4" />
                     </button>
                     <button
                       onClick={() => { const m = swipe("user", u.id, "right"); if (m) setMatch(m); }}
-                      className="flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-accent text-sm font-semibold text-white"
+                      className="flex h-11 flex-1 items-center justify-center gap-1 rounded-full bg-accent text-sm font-semibold text-white active:scale-95"
                     >
                       <Handshake className="size-4" aria-hidden /> Connect
                     </button>

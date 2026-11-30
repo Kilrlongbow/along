@@ -75,20 +75,20 @@ export default function Discover() {
   const matchedUser = match ? state.users.find((u) => u.id === match.userId) : undefined;
 
   return (
-    <div>
-      <header className="mb-4 flex items-center justify-between pt-1">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="mb-3 flex shrink-0 items-center justify-between">
         <Logo className="text-2xl" />
         <div className="flex items-center gap-2">
           <Link
             href="/app/session/quick"
-            className="flex h-9 items-center gap-1.5 rounded-full bg-accent-soft px-3 text-sm font-semibold text-accent"
+            className="flex h-11 items-center gap-1.5 rounded-full bg-accent-soft px-4 text-sm font-semibold text-accent active:scale-95"
           >
             <Play className="size-3.5 fill-current" aria-hidden /> Start now
           </Link>
           <button
             onClick={() => setFiltersOpen(true)}
             aria-label="Filters"
-            className={cn("relative flex size-9 items-center justify-center rounded-full border border-line bg-surface", filtersOn && "border-brand text-brand")}
+            className={cn("relative flex size-11 items-center justify-center rounded-full border border-line bg-surface active:scale-95", filtersOn && "border-brand text-brand")}
           >
             <SlidersHorizontal className="size-4" />
             {filtersOn && <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-accent" />}
@@ -96,14 +96,14 @@ export default function Discover() {
         </div>
       </header>
 
-      <div role="tablist" aria-label="Discover" className="mb-4 grid grid-cols-2 rounded-full border border-line bg-surface p-1">
+      <div role="tablist" aria-label="Discover" className="mb-3 grid shrink-0 grid-cols-2 rounded-full border border-line bg-surface p-1">
         {(["people", "activities"] as const).map((m) => (
           <button
             key={m}
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={cn("rounded-full py-2 text-sm font-semibold capitalize transition", mode === m ? "bg-brand text-brand-ink" : "text-muted")}
+            className={cn("rounded-full py-2.5 text-sm font-semibold capitalize transition", mode === m ? "bg-brand text-brand-ink" : "text-muted")}
           >
             {m}
           </button>
@@ -119,7 +119,12 @@ export default function Discover() {
           onUndo={undo}
           canUndo={canUndo}
           renderCard={(c) => (
-            <PersonCard candidate={c} chosenTypeId={chosen[c.user.id]} onChoose={(t) => setChosen((x) => ({ ...x, [c.user.id]: t }))} />
+            <PersonCard
+              candidate={c}
+              chosenTypeId={chosen[c.user.id]}
+              onChoose={(t) => setChosen((x) => ({ ...x, [c.user.id]: t }))}
+              onInfo={() => router.push(`/app/people/${c.user.id}`)}
+            />
           )}
           empty={
             <DeckEmpty
@@ -138,7 +143,9 @@ export default function Discover() {
           onUndo={undo}
           canUndo={canUndo}
           likeLabel="Join"
-          renderCard={(m) => <ActivitySwipeCard state={state} activity={m.item} reasons={m.reasons} />}
+          renderCard={(m) => (
+            <ActivitySwipeCard state={state} activity={m.item} reasons={m.reasons} onInfo={() => router.push(`/app/activity/${m.item.id}`)} />
+          )}
           empty={
             <DeckEmpty
               title={filtersOn ? "No activities match these filters" : "No new activities right now"}
@@ -150,12 +157,9 @@ export default function Discover() {
         />
       )}
 
-      <p className="mt-4 text-center text-xs text-muted">
-        {mode === "people" ? "Swipe right to do something together. Tap a card for the full profile." : "Swipe right to join. Tap a card for details."}
-      </p>
 
       {toast && (
-        <div role="status" className="animate-pop fixed inset-x-4 bottom-24 z-40 mx-auto max-w-sm rounded-2xl bg-ink px-4 py-3 text-center text-sm font-medium text-bg shadow-lg">
+        <div role="status" className="animate-pop fixed inset-x-4 bottom-[calc(10.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm rounded-2xl bg-ink px-4 py-3 text-center text-sm font-medium text-bg shadow-lg">
           {toast}
         </div>
       )}

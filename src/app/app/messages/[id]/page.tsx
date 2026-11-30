@@ -68,8 +68,8 @@ export default function ChatPage() {
 
   return (
     <div className="pb-20">
-      <header className="sticky top-0 z-20 -mx-4 mb-3 flex items-center gap-3 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur">
-        <button onClick={() => router.push("/app/messages")} className="-ml-2 rounded-full p-2 hover:bg-surface-2" aria-label="Back">
+      <header className="sticky top-0 z-20 -mx-4 mb-3 flex items-center gap-2 border-b border-line bg-bg/95 px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur">
+        <button onClick={() => router.push("/app/messages")} className="rounded-full p-2.5 hover:bg-surface-2" aria-label="Back">
           <ArrowLeft className="size-5" />
         </button>
         <Link href={`/app/people/${u.id}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -79,10 +79,10 @@ export default function ChatPage() {
             <span className="block truncate text-xs text-muted">{t.emoji} {t.label} match</span>
           </span>
         </Link>
-        <button onClick={() => setPlanOpen(true)} aria-label="Plan an activity" className="rounded-full p-2 text-accent hover:bg-surface-2">
+        <button onClick={() => setPlanOpen(true)} aria-label="Plan an activity" className="rounded-full p-2.5 text-accent hover:bg-surface-2">
           <CalendarPlus className="size-5" />
         </button>
-        <button onClick={() => setMenuOpen(true)} aria-label="More options" className="rounded-full p-2 hover:bg-surface-2">
+        <button onClick={() => setMenuOpen(true)} aria-label="More options" className="rounded-full p-2.5 hover:bg-surface-2">
           <Ellipsis className="size-5" />
         </button>
       </header>
@@ -132,7 +132,7 @@ export default function ChatPage() {
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Start with</p>
           <div className="flex flex-col items-start gap-2">
             {starters.map((s) => (
-              <button key={s} onClick={() => sendMessage(match.id, s)} className="rounded-2xl border border-line bg-surface px-3.5 py-2 text-left text-sm hover:bg-surface-2">
+              <button key={s} onClick={() => sendMessage(match.id, s)} className="min-h-11 rounded-2xl border border-line bg-surface px-3.5 py-2 text-left text-sm hover:bg-surface-2 active:scale-[0.98]">
                 {s}
               </button>
             ))}
@@ -140,11 +140,11 @@ export default function ChatPage() {
         </div>
       )}
 
-      <form onSubmit={submit} className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <form onSubmit={submit} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         <div className="mx-auto flex max-w-md gap-2">
           <label className="flex-1">
             <span className="sr-only">Message</span>
-            <input className={cn(inputCls, "rounded-full py-2.5")} value={text} onChange={(e) => setText(e.target.value)} placeholder={`Message ${u.name}…`} />
+            <input className={cn(inputCls, "rounded-full py-2.5")} value={text} onChange={(e) => setText(e.target.value)} placeholder={`Message ${u.name}…`} enterKeyHint="send" autoComplete="off" />
           </label>
           <Button type="submit" aria-label="Send" disabled={!text.trim()} className="size-11 shrink-0 px-0"><Send className="size-4" /></Button>
         </div>

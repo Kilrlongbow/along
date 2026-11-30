@@ -6,14 +6,21 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: "along. Find someone to do it with",
+  title: "along. Find your people. Do more together.",
   description:
-    "Along helps you find someone to move with, work with, learn with, or simply get things done with. Virtual, in person, or towards a shared goal.",
+    "Swipe to find people who share your interests, discover activities, and make plans together. Not dating: doing things together.",
+  applicationName: "along.",
+  appleWebApp: { capable: true, title: "along.", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Draw edge to edge on notched phones; layouts pad with env(safe-area-inset-*).
+  viewportFit: "cover",
+  // Shrink the layout (not overlay it) when the on-screen keyboard opens, so the chat box stays visible.
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fbf7f1" },
     { media: "(prefers-color-scheme: dark)", color: "#111614" },

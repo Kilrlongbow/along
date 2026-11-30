@@ -325,7 +325,7 @@ export default function CreateActivity() {
         </section>
       )}
 
-      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto max-w-md">
           <Button size="lg" variant={step === STEPS.length - 1 ? "accent" : "primary"} className="w-full" disabled={step !== 4 && !valid[step]} onClick={next}>
             {step === STEPS.length - 1 ? "Publish activity" : "Continue"}

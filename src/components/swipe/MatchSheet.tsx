@@ -12,7 +12,7 @@ export function MatchScreen({ match, me, them, onClose }: { match: MatchConn; me
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={`New ${t.label} match`}>
       <button aria-label="Close" className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="animate-pop relative w-full max-w-md overflow-hidden rounded-t-[32px] bg-surface pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-[32px]">
+      <div className="animate-pop relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[32px] bg-surface pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-[32px]">
         <div className={cn("px-6 pb-6 pt-8 text-center", cat.bg)}>
           <div className="flex items-center justify-center">
             <Avatar user={me} size={72} ring />

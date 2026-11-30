@@ -137,6 +137,24 @@ body {
 }
 .animate-pop { animation: pop 0.25s ease-out both; }
 
+/* First-visit hint: the top card sways to show it can be swiped. */
+@keyframes nudge {
+  0%, 55%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-28px) rotate(-2deg); }
+  35% { transform: translateX(28px) rotate(2deg); }
+}
+.animate-nudge { animation: nudge 2.4s ease-in-out 0.6s 2 both; }
+
+/* Phone polish: no long-press callout or image drag on swipe cards,
+   and no pull-to-refresh / bounce stealing swipes. */
+.swipe-card, .swipe-card * {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+html, body {
+  overscroll-behavior-y: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-breathe, .animate-pop { animation: none; }
+  .animate-breathe, .animate-pop, .animate-nudge { animation: none; }
 }

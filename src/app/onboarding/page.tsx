@@ -279,7 +279,7 @@ function Onboarding() {
         </section>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 py-4 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur">
         <div className="mx-auto max-w-md">
           <Button size="lg" className="w-full" disabled={!canNext} onClick={() => (step < STEPS.length - 1 ? setStep(step + 1) : finish())}>
             {step < STEPS.length - 1 ? "Continue" : "Start swiping"}

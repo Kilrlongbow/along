@@ -188,7 +188,7 @@ export default function SessionPage() {
           <p className="mt-3 text-xs text-muted">Camera and mic start off. Turn them on only if you want to.</p>
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 py-4 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur">
           <div className="mx-auto max-w-md">
             <Button size="lg" variant="accent" className="w-full" onClick={start}>
               <Play className="size-4 fill-current" aria-hidden /> Start together
@@ -253,7 +253,7 @@ export default function SessionPage() {
           <span className="mb-1.5 block text-sm font-semibold">Anything to remember? <span className="font-normal text-muted">(optional)</span></span>
           <textarea rows={3} className={inputCls} value={reflection} onChange={(e) => setReflection(e.target.value)} placeholder="What went well, what to try next time…" />
         </label>
-        <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 py-4 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur">
           <div className="mx-auto max-w-md"><Button size="lg" className="w-full" onClick={save}>Save session</Button></div>
         </div>
       </div>

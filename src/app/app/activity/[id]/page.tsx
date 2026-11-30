@@ -145,7 +145,7 @@ export default function ActivityDetail() {
         </button>
       )}
 
-      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-md gap-2">
           {joined ? (
             <>
